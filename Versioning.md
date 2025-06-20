@@ -1,7 +1,6 @@
-# Version
-The default manifest repo of realtek zephyr solution is realtek-zephyr-project, so the Versioning is based on this repo. 
+The manifest repository of Realtek Zephyr SDK is [realtek-zephyr-project](https://github.com/rtkconnectivity/realtek-zephyr-project), so the Versioning is based on this repo. Every Release, there would be a tag on this repo first. And then this tag would be syncronized to Downstream Zephyr repo.
 
-Realtek will tag each release with the following format: {upstream-tag}-rtk-MM.mm.pp
+Realtek will tag each release on the [realtek-zephyr-project](https://github.com/rtkconnectivity/realtek-zephyr-project) with the following format: {upstream-tag}-rtk-MM.mm.pp
 
 This tag can be broken down into 3 components:
 
@@ -12,6 +11,6 @@ This tag can be broken down into 3 components:
 `mm is a 2 digit minor number,`
 `pp is a 2 digit patch number.`
 
-Every Release, there would be a tag on the Realtek-zephyr-project repo first. And then this tag would be syncronized to Downstream Zephyr repo.
+
 
 

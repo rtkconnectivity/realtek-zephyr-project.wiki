@@ -1,10 +1,3 @@
-# Project Overview
-Zephyr project for Realtek Bee Series SoCs.
-It contains three repo/modules:
-realtek-zephyr-project: contains the realtek developed
-hal_realtek module: 
-Reatel Downstream Zephyr:
-
 # Version
 The default manifest repo of realtek zephyr solution is realtek-zephyr-project, so the Versioning is based on this repo. 
 
@@ -19,7 +12,6 @@ This tag can be broken down into 3 components:
 `mm is a 2 digit minor number,`
 `pp is a 2 digit patch number.`
 
-Realtek Versioning Scheme
-
+Every Release, there would be a tag on the Realtek-zephyr-project repo first. And then this tag would be syncronized to Downstream Zephyr repo.
 
 

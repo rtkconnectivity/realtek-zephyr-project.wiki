@@ -1,4 +1,4 @@
-The manifest repository of Realtek Zephyr SDK is [realtek-zephyr-project](https://github.com/rtkconnectivity/realtek-zephyr-project), so the Versioning is based on this repo. Every Release, there would be a tag on this repo first. And then this tag would be syncronized to Downstream Zephyr repo.
+The manifest repository of Realtek Zephyr SDK is [realtek-zephyr-project](https://github.com/rtkconnectivity/realtek-zephyr-project), so the Versioning is based on this repo. Every Release, there would be a tag on this repo.
 
 Realtek will tag each release on the [realtek-zephyr-project](https://github.com/rtkconnectivity/realtek-zephyr-project) with the following format: {upstream-tag}-rtk-MM.mm.pp
 

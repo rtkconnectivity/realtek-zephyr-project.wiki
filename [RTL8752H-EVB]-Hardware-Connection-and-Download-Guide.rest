@@ -1,0 +1,101 @@
+Followings are hardware connection and download methods for rtl8752h EVB, for more detail, please visit: 
+https://docs.realmcu.com/sdk/rtl8752h/common/en/latest/quick_start/text_en/README.html#hardware-development-environment
+
+For RTL8752H EVB guide, please visit:
+https://docs.realmcu.com/sdk/rtl8752h/common/en/latest/evb_guide/text_en/README.html
+
+Download Mode
+-------------
+
+1. Before powering on the EVB, users need to ground the LOG Pin(P0_3).
+  
+   .. image:: https://docs.realmcu.com/sdk/rtl8752h/common/en/latest/_images/GroundingLogPinMethod1.png
+      :align: center
+      :scale: 80%
+      :name: GroundingLogPinMethod1-EN
+
+2. After entering the Download Mode, please refer to :ref:`MP Tool Download` for instructions on how to download the program.
+
+   .. note:: 
+      - After the program downloading is completed, the EVB enters Normal Mode by disconnecting the wire between LOG and GND.
+
+      - Upon power-up, the chip reads the logic level signal from the LOG Pin. If the level is low, it enters Download Mode bypassing Flash. Otherwise, it enters Normal Mode running the application layer program.
+
+Download Using MPTool
+=====================
+
+Set the EVB to Download Mode and use MP Tool to download the files onto the device, the tool version must be at least V1.1.0.x.
+
+1. Double-click to run MPTool.exe.
+
+     .. image:: https://docs.realmcu.com/sdk/rtl8752h/common/en/latest/_images/MPTool.exe.png
+        :alt: method13
+        :align: center
+   MPTool.exe
+
+2. [IC Type]: RTL8752H.
+
+.. figure:: https://docs.realmcu.com/sdk/rtl8752h/common/en/latest/_images/MPToolICTypeSelection.png
+   :align: center
+   :scale: 70%
+   :name: MPToolICTypeSelection-EN
+    
+   MP Tool IC Type Selection
+
+
+
+3. [Type]: Debug.
+
+.. figure:: https://docs.realmcu.com/sdk/rtl8752h/common/en/latest/_images/MPToolModeSelection.png
+   :align: center
+   :scale: 70%
+   :name: MPToolModeSelection-EN
+
+   MP Tool Mode Selection
+
+
+4. Click on :kbd:`..` button in the :kbd:`Load Layout` of the :MP Tool downloading interface to load the `flash_map.ini` file.
+
+
+5. Click :kbd:`Browse`, loading all files. The following table lists the file types and loading paths.
+
+   .. csv-table:: RTL8752H Downloading Files & Paths
+      :header: File Type, File Name, File Path
+      :align: center
+      :name: RTL8752H Downloading Files & Paths
+      
+      System Config File, ``configFile_xxx.bin``, ``RTL8752H-SDK-Vx.x.x\\bin\\default_bin\\disable_bank_switch``
+      Bank0 OTA Header File, ``OTAHeader_Bank0_xxx.bin``, ``RTL8752H-SDK-Vx.x.x\\bin\\default_bin\\disable_bank_switch\\bank0``
+      Bank0 ROM Patch Image, ``BANK0_Patch_MP_release_xxx.bin``, ``RTL8752H-SDK-Vx.x.x\\bin\\default_bin\\disable_bank_switch\\bank0``
+      Bank0 BT Stack Patch Image, ``bt_stack_patch_MP_master_xxx.bin``, ``RTL8752H-SDK-Vx.x.x\\bin\\default_bin\\disable_bank_switch\\bank0``
+      Bank0 Secure Boot Loader Image, ``fsbl_MP_master_xxx.bin``, ``RTL8752H-SDK-Vx.x.x\\bin\\default_bin\\disable_bank_switch\\bank0``
+
+
+6. Click :kbd:`Detect`, the interface will display the detected COM port of the device.
+
+
+7. | Click :kbd:`Open`, if the COM port can be opened successfully, the progress bar on the right side will display :kbd:`OK`, otherwise, it will display :kbd:`Fail`.
+   | If :kbd:`Fail`, user can refer to common errors and troubleshoot them one by one. After checking that everything is correct, user can repeat the steps, click on :kbd:`Detect --> Open` again.
+
+   .. admonition:: Common errors are as follows
+
+      - Check whether the Tx/Rx pins of the serial port are connected incorrectly.
+      - Check that the LOG Pin (P0_3) of the device is grounded before powering on.
+      - Check whether the serial port converter board supports 1M baud rate.
+      - Check whether the COM port is occupied.
+
+
+8. After the serial port is successfully opened, Click :kbd:`Download`, the progress bar on the right of the COM port displays the current program download progress.
+
+   1. After the download is completed, it will display :kbd:`OK`.
+press the Reset button on the EVB or power cycle the EVB, and then repeat the above steps.
+
+
+   .. note::
+      - MP Tool supports two downloading modes:
+
+        - \ **MP Mode:**\ Used for production line manufacturing.
+
+        - \ **Debug Mode:**\ Used by developers for debugging and development purposes.
+
+      - MP Tool can download single or multiple files. If user wants to download only a single file, such as the Bank0 APP Image, *do not click* :kbd:`Erase All for Download` option in the MP Tool interface.

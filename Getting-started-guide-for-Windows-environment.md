@@ -156,3 +156,52 @@ Hello World! rtl8762gn_evb
 ```
 
 If you see these logs, then congratulations!
+
+# Trouble Shooting
+
+## west update failure issue
+
+When fetching the GitHub repo with \"west update\", the following error
+might occur:
+
+```
+error: 1167 bytes of body are still expected5 MiB \| 349.00 KiB/s
+
+fetch-pack: unexpected disconnect while reading sideband packet
+
+fatal: early EOF
+
+fatal: fetch-pack: invalid index-pack output
+
+FATAL ERROR: command exited with status 128: fetch -f \--tags \--
+https://github.com/rtkconnectivity/zephyr realtek-main-v3.5.0
+```
+
+The reason is that when fetching a large GitHub repo, using an HTTP URL
+may result in timeouts and disconnections. You can resolve this issue by
+modifying the url-base from HTTP to SSH in manifest file. You can try to
+change the url-base in
+*%your_work_space%/realtek-zephyr-project/west.yml*
+
+```
+url-base: https://github.com/rtkconnectivity
+```
+
+To:
+
+```
+url-base: git@github.com:rtkconnectivity
+```
+
+In addition to the aforementioned modification, you will also need a
+GitHub account and have your SSH public key set up on the GitHub website
+in order to pull GitHub repos using SSH. Please refer to [Github SSH
+Setting
+Guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
+
+# Reference
+
+1. [RTL87x2G Online Document](https://docs.realmcu.com/sdk/rtl87x2g/common/en/latest/doc/overview/text_en/README.html)
+2. [RTL8752H Online Document](https://docs.realmcu.com/sdk/rtl8752h/common/en/latest/overview/text_en/README.html)
+
+# Appendix

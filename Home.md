@@ -12,3 +12,8 @@ It contains three repo/modules:
 |----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
 | RTL87X2G    | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx |
 | RTL8752H    | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx |
+
+| SoC Series | clock_control | pinctrl | serial | dma | gpio | adc | counter | pwm | flash | trng | sensor | spi | kscan | i2c | wdg | usb |
+|:-----------|:-------------:|:-------:|:------:|:---:|:----:|:---:|:-------:|:---:|:-----:|:----:|:------:|:---:|:-----:|:---:|:---:|:---:|
+| RTL87X2G   |      xx       |   xx    |  xx    | xx  |  xx  | xx  |   xx    | xx  |  xx   | xx   |   xx   | xx  |  xx   | xx  | xx  | xx  |
+| RTL8752H   |      xx       |   xx    |  xx    | xx  |  xx  | xx  |   xx    | xx  |  xx   | xx   |   xx   | xx  |  xx   | xx  | xx  | xx  |

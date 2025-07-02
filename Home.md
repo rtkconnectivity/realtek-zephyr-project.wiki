@@ -8,10 +8,10 @@ It contains three repo/modules:
 
 # Support Realtek Bee SoCs and Drivers
 
-| SoC Series | clock_control | pinctrl | serial | dma | gpio | adc | counter | pwm | flash | trng | sensor | spi | kscan | i2c | wdg | usb |
-|:-------------------------|:-------------:|:-------:|:------:|:---:|:----:|:---:|:-------:|:---:|:-----:|:----:|:------:|:---:|:-----:|:---:|:---:|:---:|
-| [RTL87X2G](https://www.realmcu.com/en/Home/Product/RTL8762G-RTL877xG-Series)|      ✅       |   ✅    |   ✅   | ✅  |  ✅  | ✅  |   ✅    | ✅  |  ✅   | ✅   |   ✅   | ✅  |  ✅   | ✅  | ✅  | ✅  |
-| RTL8752H                                                                                                                                |      xx       |   xx    |   xx   | xx  |  xx  | xx  |   xx    | xx  |  xx   | xx   |   xx   | xx  |  xx   | xx  | xx  | xx  |
+| SoC Series | clock_control | pinctrl | serial | dma | gpio | adc | counter | pwm | flash | trng | sensor | spi | kscan | i2c | wdg | usb | can |sdhc |ir |i2s|
+|:----------|:-------------:|:-------:|:------:|:---:|:----:|:---:|:-------:|:---:|:-----:|:----:|:------:|:---:|:-----:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| [RTL87X2G](https://www.realmcu.com/en/Home/Product/RTL8762G-RTL877xG-Series)|  ✅ |   ✅  |   ✅   | ✅  |  ✅  | ✅  |   ✅    | ✅  |  ✅   | ✅   |   ✅   | ✅  |  ✅   | ✅  | ✅  | ✅  |✅  | ✅  |✅  | ✅  |
+| [RTL8752H](https://www.realmcu.com/en/Home/Products/RTL8752H-Series)  |      xx       |   xx    |   xx   | xx  |  xx  | xx  |   xx    | xx  |  xx   | xx   |   xx   | xx  |  xx   | xx  | xx  | xx  |✅  | ✅  |✅  | ✅  |
 
 
 

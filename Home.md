@@ -6,9 +6,9 @@ It contains three repo/modules:
 * hal_realtek module: contains Driver Source Code, RTK Platform Files, Rom Symbols, Closed-source library, …
 * Reatel Downstream Zephyr: Realtek Board/SoC/driver support.
 
-# Support Realtek BLE SoCs and Drivers
+# Support Realtek Bee SoCs and Drivers
 
-| xx | xx | xx | xx | xx | xx | xx | xx | xx | xx |
-|----|----|----|----|----|----|----|----|----|----|
-| xx | xx | xx | xx | xx | xx | xx | xx | xx | xx |
-| xx | xx | xx | xx | xx | xx | xx | xx | xx | xx |
+| SoC Series| clock_control| pinctrl| serial| dma| gpio| adc| counter| pwm | sensor | spi | kscan| i2c| wdg | usb|
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| RTL87X2G | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx |
+| RTL8752H | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx | xx |

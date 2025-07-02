@@ -1,8 +1,8 @@
 Followings are hardware connection and download methods for rtl87x2g (EVB Model A), for more detail, please visit: 
 https://docs.realmcu.com/sdk/rtl87x2g/common/en/latest/doc/quick_start/text_en/README.html#hardware-development-environment
 
-For detailed evb guide: 
-https://docs.realmcu.com/sdk/rtl87x2g/common/en/latest/doc/evb_guide/text_en/model_b.html
+For RTL87X2G EVB Model A guide, please visit:
+https://docs.realmcu.com/sdk/rtl87x2g/common/en/latest/doc/evb_guide/text_en/model_a.html
 
 Download Mode
 =============

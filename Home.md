@@ -16,20 +16,22 @@ It contains three repo/modules:
 | gpio           |      ✅      |      ✅      |
 | adc            |      ✅      |      ✅      |
 | counter        |      ✅      |      ✅      |
+| rtc            |      ✅      |      ✅      |
 | pwm            |      ✅      |      ✅      |
 | flash          |      ✅      |      ✅      |
-| trng           |      ✅      |  Planning    |
-| sensor         |      ✅      |      ❌     |
+| entropy/trng   |      ✅      |  Planning    |
+| qdec           |      ✅      |      ✅      |
 | spi            |      ✅      |      ✅      |
-| kscan          |      ✅      |      ✅      |
+| input_kscan    |      ✅      |      ✅      |
 | i2c            |      ✅      |      ✅      |
 | wdg            |      ✅      |      ✅      |
-| usb            |      ✅      |      ❌     |
-| can            |      ✅      |      ✅      |
-| sdhc           |      ✅      |      ✅      |
-| ir             |      ✅      |      ✅      |
-| i2s            |      ✅      |      ✅      |
+| usb            |      ✅      |      ❌      |
+| can            |   Planning   |      ❌     |
+| i2s            |      ❌      |    Planning   |
+| ir             |      ❌      |    Planning   |
+| sdhc           |      ❌      |      ❌      |
 
+ 
 
 
 

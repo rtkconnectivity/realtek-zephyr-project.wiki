@@ -8,5 +8,7 @@ It contains three repo/modules:
 
 # Support Realtek BLE SoCs and Drivers
 
-
-***
+| xx | xx | xx | xx | xx | xx | xx | xx | xx | xx |
+|----|----|----|----|----|----|----|----|----|----|
+| xx | xx | xx | xx | xx | xx | xx | xx | xx | xx |
+| xx | xx | xx | xx | xx | xx | xx | xx | xx | xx |

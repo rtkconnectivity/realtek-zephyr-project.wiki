@@ -21,7 +21,7 @@ It contains three repo/modules:
 | rtc            |      ✅      |      ✅      |
 | pwm            |      ✅      |      ✅      |
 | flash          |      ✅      |      ✅      |
-| entropy/trng   |      ✅      |  Planning    |
+| entropy/trng   |      ✅      |      ✅      |
 | qdec           |      ✅      |      ✅      |
 | spi            |      ✅      |      ✅      |
 | input_kscan    |      ✅      |      ✅      |

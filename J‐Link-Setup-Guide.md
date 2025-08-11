@@ -40,11 +40,6 @@ Then do these two steps:
 
 # J-Link Connection
 
-The J-Link connection methods for EVB model A and B are shown in the below.
-![](doc/images/evb_model_a.png)
+The J-Link connection method for RTL8752H: https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL8752H-EVB%5D-Hardware-Connection-and-Download-Guide
 
-> J-Link Connection with EVB model A SWD interface
-
-![](doc/images/evb_model_b.png)
-
-> J-Link Connection with EVB model B SWD interface
+The J-Link connection method for RTL87X2G: https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL87X2G-EVB-Model-A%5D-Hardware-Connection-and-Download-Guide

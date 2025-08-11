@@ -25,7 +25,7 @@ Then do these two steps:
   <!--       Add RTL87X2G      -->
   <Device>
     <ChipInfo Vendor="Realtek" Name="RTL87X2G" Core="JLINK_CORE_CORTEX_M33" WorkRAMAddr="0x00130000"   WorkRAMSize="0x8000" JLinkScriptFile="Devices/Realtek/RTL87X2G/RTL87X2G.JLinkScript" />
-    <FlashBankInfo Name="QSPI Flash" BaseAddr="0x04000000" MaxSize="0x100000" Loader="Devices/Realtek/RTL87X2G/RTL87X2G_FLASH.FLM" LoaderType="FLASH_ALGO_TYPE_CMSIS" AlwaysPresent="1" />
+    <FlashBankInfo Name="QSPI Flash" BaseAddr="0x04000000" MaxSize="0x100000" Loader="Devices/Realtek/RTL87X2G/RTL87X2G_SPI_FLASH.FLM" LoaderType="FLASH_ALGO_TYPE_CMSIS" AlwaysPresent="1" />
   </Device>
   <!--       Add RTL8752H      -->
   <Device> 
@@ -33,9 +33,6 @@ Then do these two steps:
     WorkRAMAddr="0x200000" WorkRAMSize="0x4000" JLinkScriptFile="Devices/Realtek/RTL8752H/RTL8752H.JLinkScript"/>
     <FlashBankInfo Name="QSPI Flash" BaseAddr="0x00800000" MaxSize="0x00100000"
     Loader="Devices/Realtek/RTL8752H/RTL8752H_SPI_FLASH.FLM"
-    LoaderType="FLASH_ALGO_TYPE_CMSIS" AlwaysPresent="1" />
-    <FlashBankInfo Name="QSPI Flash" BaseAddr="0x08000000" MaxSize="0x01000000"
-    Loader="Devices/Realtek/RTL8752H/RTL876x_LOG_TRACE_16MB.FLM"
     LoaderType="FLASH_ALGO_TYPE_CMSIS" AlwaysPresent="1" />
   </Device>
 </DataBase>

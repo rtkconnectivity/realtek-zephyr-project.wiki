@@ -5,7 +5,7 @@ on the J-link, so it is important to setup J-link correctly.
 
 First of all, download the J-Link from the link:
 <https://www.segger.com/downloads/jlink>. Make sure the version is
-between **6.18 and 7.50**. Version 7.50 is highly recommended.
+between **6.18 and 7.50a**. Version 7.50a is highly recommended.
 
 Second, go to the local J-Link installation directory. Typically, the
 default installation directory is located at:
@@ -30,7 +30,7 @@ Then do these two steps:
   <!--       Add RTL8752H      -->
   <Device> 
     <ChipInfo Vendor="Realtek" Name="RTL8752H" Core="JLINK_CORE_CORTEX_M0"
-    WorkRAMAddr="0x200000" WorkRAMSize="0x4000" JLinkScriptFile="Devices/Realtek/RTL8752H/JLinkSettings.JLinkScript"/>
+    WorkRAMAddr="0x200000" WorkRAMSize="0x4000" JLinkScriptFile="Devices/Realtek/RTL8752H/RTL8752H.JLinkScript"/>
     <FlashBankInfo Name="QSPI Flash" BaseAddr="0x00800000" MaxSize="0x00100000"
     Loader="Devices/Realtek/RTL8752H/RTL8752H_SPI_FLASH.FLM"
     LoaderType="FLASH_ALGO_TYPE_CMSIS" AlwaysPresent="1" />

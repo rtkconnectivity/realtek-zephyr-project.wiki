@@ -41,7 +41,7 @@ To run the EVB normally, remove the connection between **LOG** and **GND**.
 | Zephyr Image             | Application File | `zephyr.bin`                       | `build/zephyr`                                                                                                       | MPTool(downloaded as user_data) / `west flash`       | ❌ |
 ## Required Tool
 
-* **MPTool**
+* **MPTool** download link: https://www.realmcu.com/en/Resources/Tools/RTL87x2x_RTL877xG-Series
 
 ## Step-by-Step Procedure
 

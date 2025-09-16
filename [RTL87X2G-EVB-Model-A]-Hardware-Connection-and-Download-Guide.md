@@ -53,7 +53,7 @@ To ensure normal operation of the EVB, make sure to set both sides of the DIP sw
 
 ## Required Tool
 
-* **MPTool**
+* **MPTool** download link: https://www.realmcu.com/en/Resources/Tools/RTL87x2x_RTL877xG-Series
 
 ## Step-by-Step Procedure
 

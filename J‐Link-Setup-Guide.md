@@ -1,11 +1,13 @@
-Since zephyr's original commands (west flash & west debug) are relying
+Since Zephyr's original commands (west flash & west debug) are relying
 on the J-link, so it is important to setup J-link correctly.
 
-# J-Link Configuration
+# J-Link Software Download
 
 First of all, download the J-Link from the link:
 <https://www.segger.com/downloads/jlink>. Make sure the version is
 between **6.18 and 7.50a**. Version 7.50a is highly recommended.
+
+# J-Link Configuration
 
 Second, go to the local J-Link installation directory. Typically, the
 default installation directory is located at:
@@ -16,8 +18,8 @@ default installation directory is located at:
 
 Then do these two steps:
 
-1. Copy the [`Realtek`](jlink-settings) folder to `<J-Link installation directory>\Devices`
-2. Add the following snippets to the end of `<J-Link installation directory>\JLinkDevices.xml`, such as:
+1. Copy the [`Realtek`](https://github.com/rtkconnectivity/realtek-zephyr-project/tree/main/jlink-settings/Realtek) folder to `<J-Link installation directory>\Devices`
+2. Add the following snippets to the end of `<J-Link installation directory>\JLinkDevices.xml`:
 
 ```html
 <DataBase>

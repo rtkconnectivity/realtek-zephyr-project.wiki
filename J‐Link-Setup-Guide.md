@@ -1,25 +1,28 @@
-Since Zephyr's original commands (west flash & west debug) are relying
-on the J-link, so it is important to setup J-link correctly.
+Zephyr’s west flash and west debug runners use SEGGER J-Link for flashing and debugging on supported Realtek SoCs. This guide walks you through installing J-Link, adding Realtek device definitions, wiring your EVB, and verifying everything works.
 
-# J-Link Software Download
+# J-Link Software Installation
 
-First of all, download the J-Link from the link:
-<https://www.segger.com/downloads/jlink>. Make sure the version is
-between **6.18 and 7.50a**. Version 7.50a is highly recommended.
+* Download: https://www.segger.com/downloads/jlink
+* Choose a version within 6.18–7.50a (7.50a recommended).
 
 # J-Link Configuration
 
-Second, go to the local J-Link installation directory. Typically, the
+Go to the local J-Link installation directory. Typically, the
 default installation directory is located at:
 
 - Window: C:\\Program Files (x86)\\SEGGER\\JLink
 
-- MacOS: \~/Applications/SEGGER/JLink_VXXX
+- MacOS: ~/Applications/SEGGER/JLink_VXXX
+
+- Linux: /opt/SEGGER/JLink
 
 Then do these two steps:
 
-1. Copy the [`Realtek`](https://github.com/rtkconnectivity/realtek-zephyr-project/tree/main/jlink-settings/Realtek) folder to `<J-Link installation directory>\Devices`
-2. Add the following snippets to the end of `<J-Link installation directory>\JLinkDevices.xml`:
+* **Step A - Copy device files:**
+Copy the [`Realtek`](https://github.com/rtkconnectivity/realtek-zephyr-project/tree/main/jlink-settings/Realtek) folder to `<J-Link installation directory>\Devices`.
+
+* **Step B - Update JLinkDevices.xml:**
+Add the following snippets to the end of `<J-Link installation directory>\JLinkDevices.xml`:
 
 ```html
 <DataBase>
@@ -40,8 +43,9 @@ Then do these two steps:
 </DataBase>
 ```
 
-# J-Link Connection
+# J-Link Wiring
 
-The J-Link connection method for RTL8752H: https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL8752H-EVB%5D-Hardware-Connection-and-Download-Guide
-
-The J-Link connection method for RTL87X2G: https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL87X2G-EVB-Model-A%5D-Hardware-Connection-and-Download-Guide
+For guide on how to wire J-Link to the EVB boards, please check:
+ 
+* [RTL8752H EVB](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL8752H-EVB%5D-Hardware-Connection-and-Download-Guide#j-link-swd-wiring)
+* [RTL87X2G EVB Model A](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL87X2G-EVB-Model-A%5D-Hardware-Connection-and-Download-Guide#j-link-swd-wiring)

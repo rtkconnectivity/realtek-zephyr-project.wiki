@@ -43,8 +43,7 @@ following instructions instead of the steps on \"**Get the Zephyr source
 code**\" in the Zephyr official getting-started guide.
 
 ```
-west init -m https://github.com/rtkconnectivity/realtek-zephyr-project
-ws
+west init -m https://github.com/rtkconnectivity/realtek-zephyr-project zephyrproject
 ```
 
 ```
@@ -122,8 +121,8 @@ Make sure you have correctly configured J-link and connected CPU with
 J-Link. 
 
 Hardware connection for J-Link downloading, please refer to:
-1. RTL87X2G (EVB model A)
-2. RTL8752H EVB
+1. [RTL87X2G (EVB model A)](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL87X2G-EVB-Model-A%5D-Hardware-Connection-and-Download-Guide#j-link-swd-wiring)
+2. [RTL8752H EVB](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL8752H-EVB%5D-Hardware-Connection-and-Download-Guide#j-link-swd-wiring)
 3. RTL8752H Dongle
 
 Then, you can use the command to flash the Zephyr image to the board:

@@ -14,7 +14,7 @@ command-line on Windows using Realtek's evaluation board. Specifically, it inclu
 
 ## J-Link Setup
 Since ["west flash" command](https://docs.zephyrproject.org/latest/develop/west/build-flash-debug.html#flashing-west-flash) on Realtek Bee Series SoCs is relying
-on the J-link, so it is important to setup J-link correctly. 
+on the J-Link, so it is important to setup J-Link correctly. 
 Please refer to [J-Link Setup Guide](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/J%E2%80%90Link-Setup-Guide) for a step-by-step instruction.
 
 # Install dependencies

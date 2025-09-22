@@ -48,7 +48,7 @@ To ensure normal operation of the EVB, make sure to set both sides of the DIP sw
 | Boot Patch  | Base File        | `BANK0_boot_patch_MP_release_xxx.bin`           | Same as above                                                                                                        | MPTool                     | ✔️ |
 | System Patch             | Base File        | `sys_patch_MP_release_xxx.bin`   | Same as above                                                                                                        | MPTool                    | ✔️ |
 | BT Stack Patch           | Base File        | `bt_stack_patch_MP_master_xxx.bin` | Same as above                                                                                                        | MPTool                     | ✔️ |
-| Zephyr Image             | Application File | `zephyr.bin`                       | ~/build/zephyr/                                                                                                     | MPTool(downloaded as user_data) / west flash     | ❌ |
+| Zephyr Image             | Application File | `zephyr.bin`,`zephyr.hex`                     | ~/build/zephyr/                                                                                                     | MPTool(downloaded as user_data) / west flash     | ❌ |
 
 
 ## Required Tool

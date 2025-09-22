@@ -28,10 +28,10 @@ It contains three repo/modules:
 | i2c            |      ✅      |      ✅      |
 | wdg            |      ✅      |      ✅      |
 | usb            |      ✅      |      ❌      |
-| can            |   Planning   |      ❌     |
-| i2s            |      ❌      |    Planning   |
-| ir             |      ❌      |    Planning   |
-| sdhc           |      ❌      |      ❌      |
+| can            |      ✅      |      ❌     |
+| i2s            |      ❌      |    ✅   |
+| ir             |      ❌      |    ✅   |
+| sdhc           |      Planning      |      ❌      |
 
  
 

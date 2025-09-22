@@ -31,7 +31,7 @@ It contains three repo/modules:
 | can            |      ✅      |      ❌     |
 | i2s            |      ❌      |    ✅   |
 | ir             |      ❌      |    ✅   |
-| sdhc           |      Planning      |      ❌      |
+| sdhc           |      ✅      |      ❌      |
 
  
 

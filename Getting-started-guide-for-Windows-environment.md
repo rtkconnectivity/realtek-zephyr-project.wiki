@@ -47,7 +47,7 @@ west init -m https://github.com/rtkconnectivity/realtek-zephyr-project zephyrpro
 ```
 
 ```
-cd ws
+cd zephyrproject
 ```
 
 ```
@@ -64,6 +64,10 @@ assembler, linker and other programs required to build Zephyr
 applications. Follow the instructions in [Install the Zephyr
 SDK](https://docs.zephyrproject.org/3.7.0/develop/getting_started/index.html#install-the-zephyr-sdk)
 to install the toolchain.
+
+> Note: Make sure that the Zephyr SDK version you have installed is compatible with Zephyr v3.7.
+> For the full list of compatible Zephyr and Zephyr SDK versions, refer to the [Zephyr SDK Version Compatibility Matrix](https://github.com/zephyrproject-rtos/sdk-ng/wiki/Zephyr-Version-Compatibility#zephyr-sdk-version-compatibility-matrix).
+
 
 # Build a Zephyr Sample
 

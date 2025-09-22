@@ -107,7 +107,7 @@ download these essential images.
 Hardware Connection for MPTool Download and its method, please refer to:
 1. [RTL87X2G (EVB model A)](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL87X2G-EVB-Model-A%5D-Hardware-Connection-and-Download-Guide)
 2. [RTL8752H EVB](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL8752H-EVB%5D-Hardware-Connection-and-Download-Guide)
-3. RTL8752H Dongle
+3. RTL8752H Dongle (WIP)
 
 > Note: You can find the default images in the [bin](https://github.com/rtkconnectivity/realtek-zephyr-project/tree/main/bin) folder of the realtek-zephyr-project repo.
 
@@ -123,7 +123,7 @@ J-Link.
 Hardware connection for J-Link downloading, please refer to:
 1. [RTL87X2G (EVB model A)](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL87X2G-EVB-Model-A%5D-Hardware-Connection-and-Download-Guide#j-link-swd-wiring)
 2. [RTL8752H EVB](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL8752H-EVB%5D-Hardware-Connection-and-Download-Guide#j-link-swd-wiring)
-3. RTL8752H Dongle
+3. RTL8752H Dongle (WIP)
 
 Then, you can use the command to flash the Zephyr image to the board:
 
@@ -149,48 +149,6 @@ Hello World! rtl87x2g_evb
 ```
 
 If you see these logs, then congratulations!
-
-# Trouble Shooting
-
-## west update failure issue
-
-When fetching the GitHub repo with \"west update\", the following error
-might occur:
-
-```
-error: 1167 bytes of body are still expected5 MiB \| 349.00 KiB/s
-
-fetch-pack: unexpected disconnect while reading sideband packet
-
-fatal: early EOF
-
-fatal: fetch-pack: invalid index-pack output
-
-FATAL ERROR: command exited with status 128: fetch -f \--tags \--
-https://github.com/rtkconnectivity/zephyr realtek-main-v3.7
-```
-
-The reason is that when fetching a large GitHub repo, using an HTTP URL
-may result in timeouts and disconnections. You can resolve this issue by
-modifying the url-base from HTTP to SSH in manifest file. You can try to
-change the url-base in
-*%your_work_space%/realtek-zephyr-project/west.yml*
-
-```
-url-base: https://github.com/rtkconnectivity
-```
-
-To:
-
-```
-url-base: git@github.com:rtkconnectivity
-```
-
-In addition to the aforementioned modification, you will also need a
-GitHub account and have your SSH public key set up on the GitHub website
-in order to pull GitHub repos using SSH. Please refer to [Github SSH
-Setting
-Guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
 # Reference
 

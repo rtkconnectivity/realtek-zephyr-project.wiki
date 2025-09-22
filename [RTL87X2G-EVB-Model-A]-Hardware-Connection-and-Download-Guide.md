@@ -1,4 +1,4 @@
-# Hardware Connection 
+# Hardware Connection
 
 ## Download-Mode Wiring (UART)
 
@@ -62,8 +62,8 @@ To ensure normal operation of the EVB, make sure to set both sides of the DIP sw
 3. Set **IC Type** to **RTL8762G_VB**.  
 4. Set **Type** to **Debug**.  
 5. In **Load Layout**, click **…** and select Zephyr’s [`flash_map.ini`](https://github.com/rtkconnectivity/realtek-zephyr-project/blob/main/bin/rtl87x2g/flash%20map.ini).  
-6. Click **Browse** and load every [required image](#required-images) except Zephyr Image.
-7. _(Optional):_ Click **User Data** and add the `~/build/zephyr/zephyr.bin` to File Path, type the start address of Zephyr Image, and click  **Confirm** button.
+6. Click **Browse** and load every [required image](#required-images) except Zephyr image.
+7. _(Optional):_ Click **User Data** and add the `~/build/zephyr/zephyr.bin` to File Path, type the start address of Zephyr image, and click  **Confirm** button.
 8. Click **Detect** to list the device COM port.  
 9. Click **Open**.  
    * If successful, status shows **OK**.  
@@ -76,7 +76,7 @@ To ensure normal operation of the EVB, make sure to set both sides of the DIP sw
 > * Check whether the COM port is occupied.
 
 10. After the port is open, click **Download**. A progress bar indicates status; **OK** means finished.
-11. If you do not download zephyr image through mp tool as step 7, then you should use "west flash" to download Zephyr image via SWD.
+11. If you do not download Zephyr image through MPTool as step 7, then you should use "west flash" to download Zephyr image via SWD.
 12. Press **Reset** or power-cycle the EVB to run the new firmware.
 
 > **Notes**  

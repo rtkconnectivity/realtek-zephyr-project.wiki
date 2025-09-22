@@ -38,7 +38,7 @@ To run the EVB normally, remove the connection between **LOG** and **GND**.
 | Flash Secure Bootloader  | Base File        | `fsbl_MP_master_xxx.bin`           | Same as above                                                                                                        | MPTool                     | ✔️ |
 | System Patch             | Base File        | `BANK0_Patch_MP_release_xxx.bin`   | Same as above                                                                                                        | MPTool                      | ✔️ |
 | BT Stack Patch           | Base File        | `bt_stack_patch_MP_master_xxx.bin` | Same as above                                                                                                        | MPTool                      | ✔️ |
-| Zephyr Image             | Application File | `zephyr.bin``zephyr.hex`                    | ~/build/zephyr/                                                                                                       | MPTool (downloaded as user_data) / west flash       | ❌ |
+| Zephyr Image             | Application File | `zephyr.bin`, `zephyr.hex`                    | ~/build/zephyr/                                                                                                       | MPTool (downloaded as user_data) / west flash       | ❌ |
 ## Required Tool
 
 * **MPTool** download link: https://www.realmcu.com/en/Resources/Tools/RTL87x2x_RTL877xG-Series

@@ -1,6 +1,6 @@
 Zephyr supports command-line development environment on Ubuntu, macOS
 and Windows. This page will introduce how to get started quickly with
-command-line on Windows using Realtek's evaluation board. Specifically, it includes:
+command-line on **Windows** using Realtek's evaluation board. Specifically, it includes:
 
 1. How to set-up the Zephyr command-line development environment on
     Windows.
@@ -34,7 +34,9 @@ Make sure you have installed all the dependencies:
 | wget                    | /            |
 | 7zip                    | /            |
 
-# Get Realtek Zephyr Package
+> Note: You can use the **--version** flag to verify installation and versions. For example, use **python --version** to check whether the version meets the requirements.
+
+# Get Realtek Zephyr Package****************
 
 Most of the steps in the [Get Zephyr
 and install Python

@@ -36,7 +36,7 @@ Make sure you have installed all the dependencies:
 
 > Note: You can use the **--version** flag to verify installation and versions. For example, use **python --version** to check whether the version meets the requirements.
 
-# Get Realtek Zephyr Package****************
+# Get Realtek Zephyr Package
 
 Most of the steps in the [Get Zephyr
 and install Python

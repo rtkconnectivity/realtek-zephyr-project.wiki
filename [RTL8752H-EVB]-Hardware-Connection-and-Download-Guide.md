@@ -67,6 +67,12 @@ To run the EVB normally, remove the connection between **LOG** and **GND**.
 11. If you do not download Zephyr image through MPTool as step 7, then you should use "west flash" to download Zephyr image via SWD.
 12. Press **Reset** or power-cycle the EVB to run the new firmware.
 
+The MPTool user interface is shown in the screenshot below:
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ceaa0119-0c40-48ba-8592-46eb96896dc8"
+       alt="rtl8752h_mptool_screenshot">
+</p>
+
 > **Notes**  
 > • MPTool offers two modes: **MP Mode** (mass production) and **Debug Mode** (development).  
 > • MPTool can program one or multiple files. If you need to download only a single image (e.g., Zephyr image as User Data), **do not** enable *Erase All for Download*.

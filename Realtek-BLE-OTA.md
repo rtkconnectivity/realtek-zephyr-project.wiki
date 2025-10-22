@@ -4,3 +4,5 @@
 * ->dual bank
 * 3.use RTK-OTA Android APP to update
 * 4.how to check if success
+介绍dfu
+实际操作转到sample

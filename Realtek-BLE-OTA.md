@@ -1,5 +1,6 @@
-This document provides an overview of the Over-The-Air (OTA) firmware upgrade schemes, processes, and tools for Realtek Bluetooth Low Energy (BLE) devices.
-# Introduction
+# Overview
+This chapter provides an overview of the Over-The-Air (OTA) firmware upgrade schemes for Realtek Bluetooth Low Energy (BLE) devices. For the detailed introduction of Realtek BLE OTA design specifications, please refer to the [RTL8752H Subsystems: OTA](https://docs.realmcu.com/sdk/rtl8752h/common/en/latest/subsystems/ota/text_en/README.html).
+
 ## OTA Schemes
 - **Bank Switching Scheme (Dual Bank)**
   - Utilizes OTA Bank0 and Bank1 for firmware storage and backup.
@@ -41,7 +42,7 @@ The supporting status of Realtek BLE OTA on Zephyr is shown below:
   - Ensures successful data transmission and validation before rebooting the device.
 
 # How to Enable Realtek BLE OTA
-To enable Realtek BLE OTA, add the following configurations to your **BLE** project's `prj.conf`.
+To enable Realtek BLE OTA on Zephyr, add the following configurations to your **BLE** project's `prj.conf`.
 
 ```
 # Enable Realtek BLE OTA

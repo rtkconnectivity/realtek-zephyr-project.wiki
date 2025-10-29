@@ -27,9 +27,9 @@ This chapter provides an overview of the Over-The-Air (OTA) firmware upgrade sch
   - All device functions are disabled until the upgrade is complete.
 
 The supporting status of Realtek BLE OTA on Zephyr is shown below:
-| SoC Series   | Silent OTA Support | Normal OTA Support |
+| SoC Series   | Silent OTA         | Normal OTA         |
 |--------------|:------------------:|:------------------:|
-| RTL8752H     |        Yes         |        WIP         |
+| RTL8752H     |     Supported      |        WIP         |
 | RTL87x2G     |        WIP         |        WIP         |
 
 ## OTA and DFU Services
@@ -61,4 +61,4 @@ CONFIG_LOG_BUFFER_SIZE=3072
 ```
 
 # Step-by-Step OTA Upgrade Guide
-For a detailed, step-by-step guide on how to perform a full OTA upgrade flow, refer to the [Peripheral OTA sample guide](https://github.com/rtkconnectivity/realtek-zephyr-project/blob/main/samples/bluetooth/peripheral_ota/step-by-step-guide-ota-sample.rst).
+For a detailed, step-by-step guide on how to perform a full OTA upgrade flow on RTL8752H, refer to the [Peripheral OTA sample guide](https://github.com/rtkconnectivity/realtek-zephyr-project/blob/main/samples/bluetooth/peripheral_ota/step-by-step-guide-ota-sample.rst).

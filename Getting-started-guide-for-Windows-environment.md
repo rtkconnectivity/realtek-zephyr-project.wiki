@@ -79,9 +79,9 @@ After installing the dependencies, fetching the Realtek Zephyr package, and sett
 
    `west build -b rtl87x2g_evb samples/hello_world`
 
-* For board **rtl8752h_evb**
+* For board **rtl8752h_evb/rtl8752htv**
 
-   `west build -b rtl8752h_evb samples/hello_world`
+   `west build -b rtl8752h_evb/rtl8752htv samples/hello_world`
 
 * For board **rtl8752h_dongle**
 

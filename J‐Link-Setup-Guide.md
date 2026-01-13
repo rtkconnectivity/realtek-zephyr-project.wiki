@@ -30,18 +30,21 @@ Add the following snippets to the end of `<J-Link installation directory>\JLinkD
   <!--       Add RTL87X2G      -->
   <Device>
     <ChipInfo Vendor="Realtek" Name="RTL87X2G" Core="JLINK_CORE_CORTEX_M33" WorkRAMAddr="0x00130000"   WorkRAMSize="0x8000" JLinkScriptFile="Devices/realtek/rtl87x2g/RTL87X2G.JLinkScript" />
-    <FlashBankInfo Name="QSPI Flash" BaseAddr="0x04000000" MaxSize="0x100000" Loader="Devices/Realtek/RTL87X2G/RTL87X2G_SPI_FLASH.FLM" LoaderType="FLASH_ALGO_TYPE_CMSIS" AlwaysPresent="1" />
+    <FlashBankInfo Name="QSPI Flash" BaseAddr="0x04000000" MaxSize="0x100000" Loader="Devices/realtek/rtl87x2g/RTL87X2G_SPI_FLASH.FLM" LoaderType="FLASH_ALGO_TYPE_CMSIS" AlwaysPresent="1" />
   </Device>
   <!--       Add RTL8752H      -->
   <Device> 
     <ChipInfo Vendor="Realtek" Name="RTL8752H" Core="JLINK_CORE_CORTEX_M0"
-    WorkRAMAddr="0x200000" WorkRAMSize="0x4000" JLinkScriptFile="Devices/Realtek/RTL8752H/RTL8752H.JLinkScript"/>
+    WorkRAMAddr="0x200000" WorkRAMSize="0x4000" JLinkScriptFile="Devices/realtek/rtl8752h/RTL8752H.JLinkScript"/>
     <FlashBankInfo Name="QSPI Flash" BaseAddr="0x00800000" MaxSize="0x00100000"
     Loader="Devices/realtek/rtl8752h/RTL8752H_SPI_FLASH.FLM"
     LoaderType="FLASH_ALGO_TYPE_CMSIS" AlwaysPresent="1" />
   </Device>
 </DataBase>
 ```
+
+Note:
+- Ensure the casing of the path of **JLinkScriptFile **and **Loader **matches the actual file system exactly. Mismatched casing can cause errors on Linux and macOS.
 
 # J-Link Wiring
 

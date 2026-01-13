@@ -44,7 +44,7 @@ Add the following snippets to the end of `<J-Link installation directory>\JLinkD
 ```
 
 Note:
-- Ensure the casing of the path of **JLinkScriptFile **and **Loader **matches the actual file system exactly. Mismatched casing can cause errors on Linux and macOS.
+- Ensure the casing of the path of **JLinkScriptFile** and **Loader** matches the actual file system exactly. Mismatched casing can cause errors on Linux and macOS.
 
 # J-Link Wiring
 

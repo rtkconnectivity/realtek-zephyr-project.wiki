@@ -16,7 +16,7 @@ Please follow the Zephyr official getting started guide to set up your developme
 Most of the steps in the [Get Zephyr and install Python dependencies](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#get-zephyr-and-install-python-dependencies) can be referenced and followed except the step "Get the Zephyr source code". Please use the following instructions instead of the steps on "Get the Zephyr source code" in the Zephyr official getting-started guide.
 
 ```bash
-west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr rtl87x2j rtl87x2j_workspace
+west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr rtl87x2j rtl87x2j_workspace(ANY WORKSPACE NAME YOU WANT)
 cd rtl87x2j_workspace
 west update
 ```
@@ -56,6 +56,10 @@ export PATH=$PATH:/path/to/mpcli_tool
 **Windows:**
 Add the mpcli tool directory to your system PATH in Environment Variables.
 
+### Wiring to automatically entering download mode and exit download mode
+
+To enable the automatical flashing without toggling the download switch, you can wiring a dupent line from RST pin to RTS pin and a dupent line from LOG pin to DTR line. And the mpcli would control the RTS and LOG pin to let the SoCs enter and exit download mode, no need to toggle the switch.
+
 ### Download Realtek Essential Images
 
 Before burning the Zephyr image into flash, you need to burn some essential images released by Realtek to make the SoC work normally.
@@ -69,18 +73,7 @@ Before burning the Zephyr image into flash, you need to burn some essential imag
 
 Note: The essential images for RTL87x2J are pre-bundled in the `hal_realtek` module (located at `modules/hal/realtek/bee/tools/mpcli/configs/rtl87x2j_essential_images.json`). You do not need to run `west blobs fetch` separately.
 
-### Enter Download Mode
-
-The RTL87x2J board must be placed in download mode before flashing. Please follow these procedures to set up the hardware and enter download mode:
-
-1. **USB Connection**: Connect a USB cable to the UART port on the EVB
-2. **Jumper Configuration**: Configure jumpers for RX/TX if required
-3. **Toggle DIP Switch**: Toggle the DIP switch to **ON** position (this grounds the P0_3 pin)
-4. **Reboot**: Press the Reset button to reboot the SoC and enter download mode
-
-### Download Zephyr Image Using MPCLI
-
-The RTL87x2J series uses mpcli as the default flashing runner (JLink is currently unstable and under debugging).
+The RTL87x2J series use mpcli as the default flashing runner .
 
 From your build directory, run:
 
@@ -103,6 +96,15 @@ west flash --port COM3 --mp-json C:\rtl87x2j_workspace\modules\hal\realtek\bee\t
 - The "west flash" command assumes you are running it from the root where the `build` directory resides. If not, you must specify the build directory using the `--build-dir` or `-d` option.
 - Before flashing, ensure the serial port is available and not occupied by other applications (such as a serial console).
 
+### Download Zephyr Images Using mpcli 
+
+After building the Zephyr, use:
+
+```bash
+west flash --port <port_name>
+```
+
+to flash the Zephyr images.
 ### Enter Normal Mode
 
 After successfully flashing the Zephyr image, you need to switch back to normal mode to run the application:

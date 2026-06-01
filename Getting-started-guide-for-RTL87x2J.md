@@ -46,7 +46,8 @@ Before burning the Zephyr image into flash, you need to install the MPCLI develo
 1. Go to Jira issue: [BTSOCTOOL-5671](https://jira.realtek.com/browse/BTSOCTOOL-5671)
 2. Download the latest mpcli tool from the attachments
 3. Extract the archive
-4. Add the mpcli tool directory to your system PATH:
+4. Rename `demo_serial.ini` to `serial.ini`
+5. Add the mpcli tool directory to your system PATH:
 
 **Linux:**
 ```bash
@@ -105,12 +106,8 @@ west flash --port <port_name>
 ```
 
 to flash the Zephyr images.
-### Enter Normal Mode
 
-After successfully flashing the Zephyr image, you need to switch back to normal mode to run the application:
-
-1. **Toggle DIP Switch**: Switch the DIP toggle to **1** (OFF) position
-2. **Reboot**: Press the Reset button to reboot the SoC. The device will enter normal mode and execute the firmware
+After successfully flashing the Images via mpcli tool with RTS/DTR feature, the SoC would reset automatically.
 
 ## Troubleshooting
 

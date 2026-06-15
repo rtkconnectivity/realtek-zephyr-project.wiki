@@ -1,19 +1,25 @@
+# RTL87x2J Getting Started Guide
+
 ## Prerequisites
 
-Please follow the Zephyr official getting started guide to set up your development environment:
+Follow the [official Zephyr getting started guide](https://docs.zephyrproject.org/latest/develop/getting_started/index.html) to set up your development environment:
 
-1. **Install dependencies**: Follow [Install dependencies](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#install-dependencies)
-2. **Install Zephyr SDK**: Since RTL87x2J is based on Zephyr v4.4, you must use **Zephyr SDK v1.0**. Follow [Install the Zephyr SDK](https://docs.zephyrproject.org/latest/develop/getting_started/toolchain_1.html)
+1. **Install dependencies**: See [Install dependencies](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#install-dependencies)
+2. **Install Zephyr SDK v1.0**: RTL87x2J is currently being developed on the Zephyr v4.4 downstream, which requires Zephyr SDK v1.0. See [Install the Zephyr SDK](https://docs.zephyrproject.org/latest/develop/getting_started/toolchain_1.html)
 
 ### Hardware
 
-- RTL87x2J Evaluation Board
+- RTL87x2J EVB Mother Board
+- RTL87x2J Daughter Board
 - USB cables
 - Jumper wires (for UART RX/TX connection)
+- Dupont wires (for RTS/DTR automatic download mode wiring)
+
+> **Note**: The hardware EVB documentation (including detailed pin assignments, wiring diagrams, and board power supply connections) has not been released. Please stay tuned for updates on [RealMCU](https://www.realmcu.com/en/Home).
 
 ## Get Realtek Zephyr Package
 
-Most steps in the official Zephyr guide section [Get Zephyr and install Python dependencies](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#get-zephyr-and-install-python-dependencies) can be followed, except the step **Get the Zephyr source code**.
+Most steps in the [Get Zephyr and install Python dependencies](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#get-zephyr-and-install-python-dependencies) section of the official guide can be followed as-is, except the step **Get the Zephyr source code**.
 
 Instead of fetching the upstream Zephyr source code directly, initialize the workspace with the Realtek manifest:
 
@@ -23,17 +29,22 @@ cd rtl87x2j_workspace
 west update
 ```
 
-Unlike downloading the entire official Zephyr package, these steps help you to fetch the Realtek Zephyr Package — which already contains Realtek SoC support — and import the required modules.
+> You may replace `rtl87x2j_workspace` with any directory name you prefer.
 
-You may replace rtl87x2j_workspace with any workspace directory name you prefer.
+The `west.yml` manifest in the `rtl87x2j` branch pins `realtek-main-v4.4` as the Zephyr revision, so the workspace is initialized with the Realtek downstream Zephyr v4.4 base and all required modules.
 
-The west.yml manifest file in the rtl87x2j branch uses realtek-main-v4.4 as the Zephyr revision, so the workspace is initialized with the Realtek downstream Zephyr v4.4 base and the required Realtek modules.
+### Code Base
+
+The RTL87x2J project is built on the following repositories:
+
+| Component | Repository | Branch |
+|-----------|-----------|--------|
+| Zephyr | [rtkconnectivity/zephyr](https://github.com/rtkconnectivity/zephyr/tree/realtek-main-v4.4) | `realtek-main-v4.4` |
+| hal_realtek | [rtkconnectivity/hal_realtek_mainline](https://github.com/rtkconnectivity/hal_realtek_mainline/tree/rtl87x2j) | `rtl87x2j` |
 
 ## Build a Zephyr Sample
 
-After installing the dependencies, fetching the Realtek Zephyr package, and setting up the toolchain, build the Zephyr `hello_world` sample to verify the environment.
-
-For RTL8762JTH-based RTL87x2J EVB, use:
+After completing the setup above, build the `hello_world` sample to verify the environment:
 
 ```bash
 west build -b rtl87x2j_evb/rtl8762jth zephyr/samples/hello_world
@@ -41,19 +52,18 @@ west build -b rtl87x2j_evb/rtl8762jth zephyr/samples/hello_world
 
 After a successful build, the generated images are located at:
 
-* build/zephyr/zephyr.bin
-* build/zephyr/zephyr.hex
+- `build/zephyr/zephyr.bin`
+- `build/zephyr/zephyr.hex`
 
 ## Image Download and Execution
 
-### Install MPCLI Tool
+### Install mpcli Tool
 
-Before burning the Zephyr image into flash, you need to install the MPCLI developed by Realtek.
+Before flashing the Zephyr image, install the mpcli tool developed by Realtek.
 
-
-1. Download the [latest mpcli tool](url).
+1. Download [mpcli v1.0.4.31](https://github.com/rtkconnectivity/realtek-zephyr-project/releases/download/untagged-5bbdac347f238bd3a878/mpcli_v1.0.4.31.7z)
 2. Extract the archive
-3. Add the mpcli tool directory to your system PATH:
+3. Add the mpcli tool directory to your system PATH
 
 **Linux:**
 ```bash
@@ -63,25 +73,29 @@ export PATH=$PATH:/path/to/mpcli_tool
 **Windows:**
 Add the mpcli tool directory to your system PATH in Environment Variables.
 
-### Wiring to automatically enter download mode and exit download mode
+### Wiring for Automatic Download Mode
 
-To enable the automatical flashing without toggling the download switch, wire a dupent line from RST pin to RTS pin and a dupent line from LOG pin to DTR line. And the mpcli would control the RTS and LOG pin to let the SoCs enter and exit download mode, no need to toggle the switch.
+To enable automatic flashing without toggling the download switch, wire the **RST pin to RTS pin** and the **LOG pin to DTR pin** on the EVB with Dupont wires. The mpcli tool will then control the RTS and DTR signals to make the SoC enter and exit download mode automatically — no need to toggle the switch manually.
 
-### Download Realtek Essential Images
+### Flash Realtek Essential Images
 
-Before burning the Zephyr image into flash, you need to burn some essential images released by Realtek to make the SoC work normally.
+Before flashing the Zephyr application image, you must first flash the essential images provided by Realtek to make the SoC function properly.
 
 | Image | Function | Required for RTL87x2J |
-|-------|----------|----------|
-| System Config | Configures device parameters such as Bluetooth address, link number, and other system settings. It is generated by MCUConfig Tool. | ✔️ |
-| OTA Header | Defines the flash bank layout generated by Flashmap Tool. | ✔️ |
-| Bootloader | It ensures the security and integrity of the system startup process through verification and encryption technologies. | ✔️ |
-| System Patch | Extends or patches ROM functionality through reserved patch entry points. | ✔️ |
-| BT controller Image | The BT controller . | ✔️ |
+|-------|----------|:---------------------:|
+| System Config | Configures device parameters such as Bluetooth address, link count, and other system settings. Generated by the MCUConfig Tool. | ✔️ |
+| OTA Header | Defines the flash bank layout, generated by the Flashmap Tool. | ✔️ |
+| Bootloader | Serves as the system bootloader: validates images, and integrates platform-related modules such as power manager, PHY, and clock. | ✔️ |
+| System Patch | Extends or patches ROM functionality via reserved patch entry points. | ✔️ |
+| BT Controller Image | The Bluetooth controller firmware. | ✔️ |
 
-Note:  The latest essentila realetk images are located modules/hal/realtek/zephyr/blobs/bee/rtl87x2j/bin and  you do not need to run `west blobs fetch` separately.
+> **Note**: The essential Realtek images are pre-bundled at `modules/hal/realtek/zephyr/blobs/bee/rtl87x2j/bin`. You do **not** need to run `west blobs fetch` separately.
 
-The RTL87x2J series use mpcli as the default flashing runner. The json file for mpcli to flashing essential images for RTL87x2J are pre-bundled in the `hal_realtek` module (located at `modules/hal/realtek/bee/tools/mpcli/configs/rtl87x2j_essential_images.json`).
+The RTL87x2J series uses `mpcli` as the default flashing runner. The JSON configuration file for flashing essential images is pre-bundled in the `hal_realtek` module at:
+
+```
+modules/hal/realtek/bee/tools/mpcli/configs/rtl87x2j_essential_images.json
+```
 
 From the directory where the `build/` folder is located, run:
 
@@ -89,44 +103,38 @@ From the directory where the `build/` folder is located, run:
 west flash --port <port_name> --mp-json <workspace>/modules/hal/realtek/bee/tools/mpcli/configs/rtl87x2j_essential_images.json
 ```
 
-Example on Linux:
+**Example on Linux:**
 ```bash
 west flash --port /dev/ttyUSB0 --mp-json /home/user/rtl87x2j_workspace/modules/hal/realtek/bee/tools/mpcli/configs/rtl87x2j_essential_images.json
 ```
 
-Example on Windows:
-```
+**Example on Windows (Command Prompt):**
+```bash
 west flash --port COM3 --mp-json C:\rtl87x2j_workspace\modules\hal\realtek\bee\tools\mpcli\configs\rtl87x2j_essential_images.json
 ```
 
-The essential images usually need to be flashed at least once on a new or erased board. For normal application development, after the essential images have been programmed successfully, you can flash only the Zephyr application image.
+The essential images typically need to be flashed **at least once** on a new or erased board. For normal application development, after the essential images have been flashed successfully, you can flash only the Zephyr application image (see next section).
 
-**Note:**
-- The "west flash" command assumes you are running it from the root where the `build` directory resides. If not, you must specify the build directory using the `--build-dir` or `-d` option.
-- Before flashing, ensure the serial port is available and not occupied by other applications (such as a serial console).
+> **Note:** 
+> - The `west flash` command assumes you are running it from the directory where the `build/` folder resides. If not, specify the build directory using the `--build-dir` (or `-d`) option.
+> - Before flashing, ensure the serial port is available and not occupied by other applications (e.g., a serial console).
 
-### Download Zephyr Images Using mpcli 
+### Flash Zephyr Images Using mpcli
 
-After building the Zephyr, use:
+After building Zephyr, flash the application image:
 
 ```bash
 west flash --port <port_name>
 ```
 
-to flash the Zephyr images.
-
-After successfully flashing the Images via mpcli tool with RTS/DTR feature, the SoC would reset automatically.
+After flashing succeeds, the SoC resets automatically (if the RTS/DTR wiring is correctly connected).
 
 ## Verify Runtime Output
 
-After flashing succeeds, the SoC resets automatically if the RTS/DTR automatic download wiring is connected correctly.
-
-Open a serial terminal for the EVB console UART.
-
-Typical settings:
+Open a serial terminal connected to the EVB console UART with the following settings:
 
 | Setting | Value |
-|--------|-------|
+|---------|-------|
 | Baud rate | 115200 |
 | Data bits | 8 |
 | Parity | None |
@@ -135,7 +143,7 @@ Typical settings:
 
 You should see output similar to:
 
-```text
+```
 Hello World! rtl87x2j_evb
 ```
 
@@ -143,19 +151,19 @@ Hello World! rtl87x2j_evb
 
 ### Serial Port Not Found
 
-- Check that the USB cable is properly connected
-- Verify the correct COM port in Device Manager (Windows) or `/dev/ttyUSB*` (Linux)
-- Ensure no other application is using the port
+- Check that the USB cable is properly connected.
+- Verify the correct COM port in Device Manager (Windows) or `/dev/ttyUSB*` (Linux).
+- Ensure no other application is using the port.
 
 ### Flash Failed
 
-- Verify the board is in download mode (DIP switch ON, reset pressed) or the DTS/RTS line is correctly connected.
-- Check that mpcli tool is properly installed and in PATH
-- Verify the JSON config file path is correct
+- Verify the board is in download mode (DIP switch ON, reset pressed), or that the RTS/DTR wiring is correctly connected.
+- Check that the mpcli tool is properly installed and in your PATH.
+- Verify the JSON config file path is correct.
 
 ### Build Errors
 
-- Ensure Zephyr SDK v1.0 is properly installed
-- Verify all dependencies are installed per Zephyr v4.4 documentation
-- Run `west update` to ensure all modules are up to date
-- Make sure you are using the `rtl87x2j` branch of realtek-zephyr-project to init the workspace
+- Ensure Zephyr SDK v1.0 is properly installed.
+- Verify all dependencies are installed per the Zephyr v4.4 documentation.
+- Run `west update` to ensure all modules are up to date.
+- Make sure you initialized the workspace using the `rtl87x2j` branch of `realtek-zephyr-project`.

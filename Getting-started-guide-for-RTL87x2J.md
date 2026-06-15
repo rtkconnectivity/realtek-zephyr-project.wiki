@@ -13,29 +13,36 @@ Please follow the Zephyr official getting started guide to set up your developme
 
 ## Get Realtek Zephyr Package
 
-Most of the steps in the [Get Zephyr and install Python dependencies](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#get-zephyr-and-install-python-dependencies) can be referenced and followed except the step "Get the Zephyr source code". Please use the following instructions instead of the steps on "Get the Zephyr source code" in the Zephyr official getting-started guide.
+Most steps in the official Zephyr guide section [Get Zephyr and install Python dependencies](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#get-zephyr-and-install-python-dependencies) can be followed, except the step **Get the Zephyr source code**.
+
+Instead of fetching the upstream Zephyr source code directly, initialize the workspace with the Realtek manifest:
 
 ```bash
-west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr rtl87x2j rtl87x2j_workspace(ANY WORKSPACE NAME YOU WANT)
+west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr rtl87x2j rtl87x2j_workspace
 cd rtl87x2j_workspace
 west update
 ```
 
 Unlike downloading the entire official Zephyr package, these steps help you to fetch the Realtek Zephyr Package — which already contains Realtek SoC support — and import the required modules.
 
-Note: The `west.yml` manifest file in the `rtl87x2j` branch uses `realtek-main-v4.4` as the Zephyr revision, ensuring you get the correct Zephyr v4.4 base.
+You may replace rtl87x2j_workspace with any workspace directory name you prefer.
+
+The west.yml manifest file in the rtl87x2j branch uses realtek-main-v4.4 as the Zephyr revision, so the workspace is initialized with the Realtek downstream Zephyr v4.4 base and the required Realtek modules.
 
 ## Build a Zephyr Sample
 
-After installing the dependencies, fetching the Realtek Zephyr package, and setting up the toolchain, try building a Zephyr sample to verify that everything is configured correctly.
+After installing the dependencies, fetching the Realtek Zephyr package, and setting up the toolchain, build the Zephyr `hello_world` sample to verify the environment.
 
-For board `rtl87x2j_evb`:
+For RTL8762JTH-based RTL87x2J EVB, use:
 
 ```bash
 west build -b rtl87x2j_evb/rtl8762jth zephyr/samples/hello_world
 ```
 
-Then, the target files `zephyr.bin` & `zephyr.hex` will be generated in `build/zephyr` folder.
+After a successful build, the generated images are located at:
+
+* build/zephyr/zephyr.bin
+* build/zephyr/zephyr.hex
 
 ## Image Download and Execution
 

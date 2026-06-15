@@ -137,6 +137,8 @@ You should see output similar to:
 
 ```text
 Hello World! rtl87x2j_evb
+```
+
 ## Troubleshooting
 
 ### Serial Port Not Found

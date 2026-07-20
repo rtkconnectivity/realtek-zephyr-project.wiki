@@ -166,4 +166,4 @@ Hello World! rtl87x2j_evb
 - Ensure Zephyr SDK v1.0 is properly installed.
 - Verify all dependencies are installed per the Zephyr v4.4 documentation.
 - Run `west update` to ensure all modules are up to date.
-- Make sure you initialized the workspace using the `rtl87x2j` branch of `realtek-zephyr-project`.
+- Make sure you initialized the workspace using the `rtk-v4.4-branch` branch of `realtek-zephyr-project`.

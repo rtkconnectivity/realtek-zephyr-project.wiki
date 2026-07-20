@@ -24,14 +24,14 @@ Most steps in the [Get Zephyr and install Python dependencies](https://docs.zeph
 Instead of fetching the upstream Zephyr source code directly, initialize the workspace with the Realtek manifest:
 
 ```bash
-west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr rtl87x2j rtl87x2j_workspace
+west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr rtk-v4.4-branch rtl87x2j_workspace
 cd rtl87x2j_workspace
 west update
 ```
 
 > You may replace `rtl87x2j_workspace` with any directory name you prefer.
 
-The `west.yml` manifest in the `rtl87x2j` branch pins `realtek-main-v4.4` as the Zephyr revision, so the workspace is initialized with the Realtek downstream Zephyr v4.4 base and all required modules.
+The `west.yml` manifest in the `rtk-v4.4-branch` branch pins `realtek-main-v4.4` as the Zephyr revision, so the workspace is initialized with the Realtek downstream Zephyr v4.4 base and all required modules.
 
 ### Code Base
 
@@ -40,7 +40,7 @@ The RTL87x2J project is built on the following repositories:
 | Component | Repository | Branch |
 |-----------|-----------|--------|
 | Zephyr | [rtkconnectivity/zephyr](https://github.com/rtkconnectivity/zephyr/tree/realtek-main-v4.4) | `realtek-main-v4.4` |
-| hal_realtek | [rtkconnectivity/hal_realtek_mainline](https://github.com/rtkconnectivity/hal_realtek_mainline/tree/rtl87x2j) | `rtl87x2j` |
+| hal_realtek | [rtkconnectivity/hal_realtek_mainline](https://github.com/rtkconnectivity/hal_realtek/tree/hal_realtek_v4.4) | `hal_realtek_v4.4` |
 
 ## Build a Zephyr Sample
 

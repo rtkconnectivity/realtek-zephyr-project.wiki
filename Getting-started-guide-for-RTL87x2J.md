@@ -40,7 +40,7 @@ The RTL87x2J project is built on the following repositories:
 | Component | Repository | Branch |
 |-----------|-----------|--------|
 | Zephyr | [rtkconnectivity/zephyr](https://github.com/rtkconnectivity/zephyr/tree/realtek-main-v4.4) | `realtek-main-v4.4` |
-| hal_realtek | [rtkconnectivity/hal_realtek_mainline](https://github.com/rtkconnectivity/hal_realtek/tree/hal_realtek_v4.4) | `hal_realtek_v4.4` |
+| hal_realtek | [rtkconnectivity/hal_realtek](https://github.com/rtkconnectivity/hal_realtek/tree/hal_realtek_v4.4) | `hal_realtek_v4.4` |
 
 ## Build a Zephyr Sample
 

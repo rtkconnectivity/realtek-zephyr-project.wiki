@@ -129,16 +129,6 @@ From the directory where the `build/` folder is located, run:
 west flash --port <port_name> --mp-json <workspace>/modules/hal/realtek/bee/tools/mpcli/configs/rtl87x2j_essential_images.json
 ```
 
-**Example on Linux:**
-```bash
-west flash --port /dev/ttyUSB0 --mp-json /home/user/rtl87x2j_workspace/modules/hal/realtek/bee/tools/mpcli/configs/rtl87x2j_essential_images.json
-```
-
-**Example on Windows (Command Prompt):**
-```bash
-west flash --port COM3 --mp-json C:\rtl87x2j_workspace\modules\hal\realtek\bee\tools\mpcli\configs\rtl87x2j_essential_images.json
-```
-
 #### Using rtkprog
 
 Invoke `rtkprog write` directly. The address `0x2200400` is the same one used in the mpcli JSON file above, and the offset `0x200` skips the 512-byte header at the beginning of the system image:
@@ -146,18 +136,6 @@ Invoke `rtkprog write` directly. The address `0x2200400` is the same one used in
 ```bash
 rtkprog --port <port_name> write -w 0x2200400,0x200,<workspace>/modules/hal/realtek/zephyr/blobs/bee/rtl87x2j/bin/sys_config_MP-333e3c3ee85d86ee0802e9405fe2cdae.bin
 ```
-
-**Example on Linux:**
-```bash
-rtkprog --port /dev/ttyUSB0 write -w 0x2200400,0x200,/home/user/rtl87x2j_workspace/modules/hal/realtek/zephyr/blobs/bee/rtl87x2j/bin/sys_config_MP-333e3c3ee85d86ee0802e9405fe2cdae.bin
-```
-
-**Example on Windows (Command Prompt):**
-```bash
-rtkprog --port COM3 write -w 0x2200400,0x200,C:\rtl87x2j_workspace\modules\hal\realtek\zephyr\blobs\bee\rtl87x2j\bin\sys_config_MP-333e3c3ee85d86ee0802e9405fe2cdae.bin
-```
-
-> **Note:** For the mpcli method, the `west flash` command assumes you are running it from the directory where the `build/` folder resides. If not, specify the build directory using the `--build-dir` (or `-d`) option.
 
 ### Flash Zephyr Images
 

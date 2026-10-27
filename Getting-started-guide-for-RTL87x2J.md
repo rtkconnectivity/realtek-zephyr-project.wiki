@@ -167,6 +167,8 @@ There are two ways to view the log output of the EVB console UART.
 
 ### Using a Serial Monitor
 
+> **Important**: If you wired the board for [automatic download mode](#wiring-for-automatic-download-mode), you must **disconnect the wires connected to the RTS and DTR pins** before using a serial monitor, so that these two pins are not controlled. Otherwise the normal log cannot be seen. This is not required when viewing the log with rtkprog (see below): keep the automatic download wiring as is.
+
 Open any common serial monitor (e.g., PuTTY, Tera Term, minicom) connected to the EVB console UART with the following settings:
 
 | Setting | Value |

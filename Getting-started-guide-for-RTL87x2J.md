@@ -56,7 +56,7 @@ After a successful build, the generated images are located at:
 - `build/zephyr/zephyr.bin`
 - `build/zephyr/zephyr.hex`
 
-## Image Download and Execution
+## Flashing Tools
 
 Two flashing tools are supported for RTL87x2J. Both are integrated into `west flash` as runners:
 
@@ -98,6 +98,10 @@ Verify the installation:
 ```bash
 rtkprog --help
 ```
+
+## Image Download
+
+Flash the images with one of the tools introduced in [Flashing Tools](#flashing-tools).
 
 ### Wiring for Automatic Download Mode
 

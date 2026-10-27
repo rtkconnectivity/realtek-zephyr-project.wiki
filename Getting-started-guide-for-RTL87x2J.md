@@ -58,6 +58,17 @@ After a successful build, the generated images are located at:
 
 ## Image Download and Execution
 
+Two flashing tools are supported for RTL87x2J. Both are integrated into `west flash` as runners:
+
+| Tool | Runner | Capabilities |
+|------|--------|--------------|
+| [mpcli](https://docs.zephyrproject.org/latest/develop/flash_debug/host-tools.html#realtek-bee-flash-programmer-mpcli-host-tools) | `mpcli` (default) | Flash Zephyr images with `west flash`; flash the Realtek essential images with `west flash --mp-json`. |
+| [rtkprog](https://docs.zephyrproject.org/latest/develop/flash_debug/host-tools.html#realtek-alternate-flash-programmer-rtkprog) | `rtkprog` | Flash Zephyr images with `west flash --runner rtkprog`; can also be invoked directly to view the device log (`rtkprog terminal`). |
+
+> **Note**: The mpcli version linked in the official Zephyr documentation does not support RTL87x2J yet. Please use the mpcli version provided in this guide (see [Install mpcli Tool](#install-mpcli-tool)).
+
+Please install the tool(s) you plan to use before continuing.
+
 ### Install mpcli Tool
 
 Before flashing the Zephyr image, install the mpcli tool developed by Realtek.
@@ -73,6 +84,32 @@ export PATH=$PATH:/path/to/mpcli_tool
 
 **Windows:**
 Add the mpcli tool directory to your system PATH in Environment Variables.
+
+### Install rtkprog Tool
+
+`rtkprog` is an open source UART flashing tool for Realtek RTL87xxx SoCs ([source](https://github.com/a-labs-io/rtkprog)). It requires Python 3.12 or later. Install it into the same Python environment that is used for `west`:
+
+```bash
+pip install rtkprog
+```
+
+Verify the installation:
+
+```bash
+rtkprog --help
+```
+
+To flash a Zephyr image with `west flash`, select the `rtkprog` runner:
+
+```bash
+west flash --runner rtkprog --port <port_name>
+```
+
+To view the device log, run `rtkprog` directly. It resets the chip and opens the serial port as a terminal:
+
+```bash
+rtkprog --port <port_name> --baud 115200 terminal
+```
 
 ### Wiring for Automatic Download Mode
 

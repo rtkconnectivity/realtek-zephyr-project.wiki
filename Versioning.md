@@ -2,74 +2,131 @@ The manifest repository of Realtek Zephyr SDK is [realtek-zephyr-project](https:
 
 Realtek will tag each release on the [realtek-zephyr-project](https://github.com/rtkconnectivity/realtek-zephyr-project) with the following format: {upstream-tag}-rtk-MM.mm.pp
 
+Example: `v4.4.0-rtk-01.01.00`
+
 This tag can be broken down into 3 components:
 
 ### Components Breakdown
 
 | Component | Description | Example |
 |-----------|-------------|---------|
-| **upstream-tag** | The tag or commit of the upstream [Zephyr](https://github.com/zephyrproject-rtos/zephyr) repo that this Realtek release is based on | `v3.7`, `v4.3` |
+| **upstream-tag** | The full three-segment **release tag** of the upstream [Zephyr](https://github.com/zephyrproject-rtos/zephyr) repo that this Realtek release is based on. Pre-release tags (e.g. `-rc1`) and bare commits are not allowed. | `v4.4.0`, `v4.5.0` |
 | **-rtk-** | Separator to identify this as a Realtek version | `-rtk-` |
-| **X** (Major) | Major version number | `1`, `2`, `3` |
-| **Y** (Minor) | Minor version number | `0`, `1`, `2` |
-| **Z** (Patch) | Patch version number | `0`, `1`, `2` |
+| **MM** (Major) | Realtek major version, two digits, zero-padded. Bound to the upstream Zephyr **major.minor** version: it starts at `00` and increases by 1 each time Realtek moves to a new upstream major.minor. | `00`, `01`, `02` |
+| **mm** (Minor) | Minor version of the Realtek changes, two digits, zero-padded | `01`, `02`, `03` |
+| **pp** (Patch) | Patch version of the Realtek changes, two digits, zero-padded | `00`, `01`, `02` |
+
+The upstream version is already visible in the prefix, so **MM.mm.pp only describes the changes made by Realtek**. A change of the upstream patch version (e.g. `v4.4.0` → `v4.4.1`) is expressed by the prefix and does not by itself bump MM or mm.
+
+Current mapping between upstream version and Realtek major version:
+
+| Upstream | MM | Branch |
+|----------|----|--------|
+| v3.7 | `00` | `rtk-v3.7-branch` |
+| v4.4 | `01` | `rtk-v4.4-branch` |
+| v4.5 (planned) | `02` | `rtk-v4.5-branch` |
+
+> **Legacy tags:** Tags created before this rule, such as `v3.7-rtk-00.01.01`, use a two-segment upstream tag. They are kept as is, and any further release on the v3.7 line keeps the two-segment prefix (e.g., `v3.7-rtk-00.01.02`). For every other upstream version, tags must use the three-segment upstream tag.
 
 ## Versioning Rules
 
-Realtek follows **Semantic Versioning** principles for the RTK version component (X.Y.Z):
+Realtek follows **Semantic Versioning** principles for the RTK version component (MM.mm.pp):
 
-### **Major Version (X)**
+### **Major Version (MM)**
 
 Increment **ONLY** when:
-- ✅ Upstream Zephyr version is updated (e.g., v3.7 → v4.3)
+- ✅ Upstream Zephyr **major.minor** version is updated (e.g., v3.7 → v4.4, v4.4 → v4.5)
 
 **Rules:**
 - Major version increases by 1
-- Minor and Patch versions reset to 0
+- Minor version resets to `01` and Patch version resets to `00`
 - This is the **ONLY** condition for Major version increment
+- An upstream **patch** update (e.g., v4.4.0 → v4.4.1) does **NOT** increment the Major version
 
 **Example:**
-* v3.7-rtk-1.5.3  →  v4.3-rtk-2.0.0   (Upstream updated from v3.7 to v4.3)
-* v4.3-rtk-2.8.15 →  v4.5-rtk-3.0.0   (Upstream updated from v4.3 to v4.5)
+* v3.7-rtk-00.01.01   →  v4.4.0-rtk-01.01.00   (Upstream updated from v3.7 to v4.4)
+* v4.4.1-rtk-01.03.02 →  v4.5.0-rtk-02.01.00   (Upstream updated from v4.4 to v4.5)
 
 
-**Note:** Breaking changes or architectural changes within the same Zephyr upstream version will **NOT** increment the Major version. They should increment the Minor version instead.
+**Note:** Breaking changes or architectural changes within the same Zephyr upstream major.minor version will **NOT** increment the Major version. They should increment the Minor version instead.
 
 
-### **Minor Version (Y)**
+### **Minor Version (mm)**
 
 Increment when:
 - ✅ New features are added (backward compatible)
 - ✅ New hardware driver support is added
 - ✅ Significant performance improvements
 - ✅ New examples or tools are added
-- ✅ Breaking changes (within the same upstream Zephyr version)
+- ✅ Breaking changes (within the same upstream Zephyr major.minor version)
 - ✅ Significant architectural changes
+- ✅ Syncing an upstream patch release requires Realtek API or behavior changes
 
 **Rules:**
 - Minor version increases by 1
-- Patch version resets to 0
+- Patch version resets to `00`
 
 **Example:**
-* v3.7-rtk-1.0.5  →  v3.7-rtk-1.1.0   (Added PM support)
-* v3.7-rtk-1.1.0  →  v3.7-rtk-1.2.0   (Added Bluetooth LE Mesh)
-* v3.7-rtk-1.2.0  →  v3.7-rtk-1.3.0   (Breaking API changes - but still on v3.7)
+* v4.4.0-rtk-01.01.05  →  v4.4.0-rtk-01.02.00   (Added PM support)
+* v4.4.0-rtk-01.02.00  →  v4.4.0-rtk-01.03.00   (Added Bluetooth LE Mesh)
+* v4.4.0-rtk-01.03.00  →  v4.4.0-rtk-01.04.00   (Breaking API changes - but still on v4.4)
 
 
 ---
 
-### **Patch Version (Z)**
+### **Patch Version (pp)**
 
 Increment when:
 - ✅ Bug fixes
 - ✅ Security patches
 - ✅ Documentation updates
 - ✅ Minor code optimizations (no API changes)
+- ✅ Syncing an upstream patch release (e.g., v4.4.0 → v4.4.1) without Realtek API or behavior changes
 
 **Rules:**
 - Patch version increases by 1
 
 **Example:**
-* v3.7-rtk-1.0.0  →  v3.7-rtk-1.0.1   (Fixed memory leak)
-* v3.7-rtk-1.0.1  →  v3.7-rtk-1.0.2   (Fixed SPI driver bug)
-* v3.7-rtk-1.0.2  →  v3.7-rtk-1.0.3   (Updated documentation)
+* v4.4.0-rtk-01.01.00  →  v4.4.0-rtk-01.01.01   (Fixed memory leak)
+* v4.4.0-rtk-01.01.01  →  v4.4.0-rtk-01.01.02   (Fixed SPI driver bug)
+* v4.4.0-rtk-01.01.02  →  v4.4.0-rtk-01.01.03   (Updated documentation)
+
+---
+
+### **Upstream Patch Update**
+
+When Realtek syncs a new upstream patch release on the same major.minor line:
+
+- The `upstream-tag` prefix changes to the new upstream tag.
+- MM does not change, and **mm.pp does not reset**. The RTK counter keeps increasing on the same MM line, so `v4.4.0-rtk-01.02.01` and `v4.4.1-rtk-01.02.01` never both exist.
+- Bump pp, or mm if the sync forces Realtek API or behavior changes (see the rules above).
+
+**Example:**
+* v4.4.0-rtk-01.02.01  →  v4.4.1-rtk-01.02.02   (Synced upstream v4.4.1, no API change)
+* v4.4.1-rtk-01.02.02  →  v4.4.2-rtk-01.03.00   (Synced upstream v4.4.2, Realtek API adapted)
+
+---
+
+## Release Process
+
+The [realtek-zephyr-project](https://github.com/rtkconnectivity/realtek-zephyr-project) manifest repo keeps one long-lived branch per upstream Zephyr major.minor version, named `rtk-v<major>.<minor>-branch` (e.g., `rtk-v3.7-branch`, `rtk-v4.4-branch`). Each branch is bound to one value of MM. Development and nightly tests run on that branch, whose `west.yml` tracks the branches of the projects it references (floating revisions, e.g., `realtek-main-v4.4` for `zephyr`).
+
+To publish a release:
+
+1. Pick the project revisions to release, preferably the combination that passed the latest nightly test (`west manifest --freeze`).
+2. Create a commit on top of the branch that changes **only** `west.yml`, pinning `zephyr`, `hal_realtek` and `mcuboot` to those SHAs.
+3. Create an **annotated tag** `{upstream-tag}-rtk-MM.mm.pp` on that commit, and push **only the tag**. The branch itself keeps its floating `west.yml`.
+4. In each pinned repo (`zephyr`, `hal_realtek`, `mcuboot`), create a tag with the same name on the pinned SHA, so the SHA stays reachable even if the branch is rebased later.
+
+Users can then reproduce a release with:
+
+```
+west init -m https://github.com/rtkconnectivity/realtek-zephyr-project --mr v4.4.0-rtk-01.02.01 ws
+cd ws && west update
+```
+
+Notes:
+- Release tags are created from **released upstream tags only**.
+- A new `rtk-v<major>.<minor>-branch` is created only when moving to a new upstream major.minor version. Within the same major.minor, releases are tags on the existing branch.
+- A separate maintenance branch for an old release is only created on demand, when a patch is needed for a previous mm line.
+- Syncing upstream is done by merging the upstream tag into the downstream branch (no force-push), so existing SHAs are preserved.

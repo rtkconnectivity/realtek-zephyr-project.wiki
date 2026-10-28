@@ -6,3 +6,4 @@
   * [RTL87X2G EVB Model A](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/%5BRTL87X2G-EVB-Model-A%5D-Hardware-Connection-and-Download-Guide)
 * [Realtek BLE OTA](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/Realtek-BLE-OTA)
 * [Versioning](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/Versioning)
+* [Release and Branch Workflow](https://github.com/rtkconnectivity/realtek-zephyr-project/wiki/Release-and-Branch-Workflow)

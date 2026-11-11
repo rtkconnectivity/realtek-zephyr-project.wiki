@@ -42,6 +42,7 @@ The RTL87x2J project is built on the following repositories:
 | Zephyr | [rtkconnectivity/zephyr](https://github.com/rtkconnectivity/zephyr/tree/realtek-main-v4.4) | `realtek-main-v4.4` |
 | hal_realtek | [rtkconnectivity/hal_realtek](https://github.com/rtkconnectivity/hal_realtek/tree/hal_realtek_v4.4) | `hal_realtek_v4.4` |
 | mcuboot | [rtkconnectivity/zephyr-mcuboot](https://github.com/rtkconnectivity/zephyr-mcuboot/tree/v4.4-bee) | `v4.4-bee` |
+| tf-psa-crypto | [rtkconnectivity/zephyr-tf-psa-crypto](https://github.com/rtkconnectivity/zephyr-tf-psa-crypto/tree/v4.4.0-bee-psa-accelerators) | `v4.4.0-bee-psa-accelerators` |
 
 ## Build a Zephyr Sample
 
@@ -55,6 +56,25 @@ After a successful build, the generated images are located at:
 
 - `build/zephyr/zephyr.bin`
 - `build/zephyr/zephyr.hex`
+
+### Build with MCUboot
+
+To build the sample together with the MCUboot bootloader, use [sysbuild](https://docs.zephyrproject.org/latest/build/sysbuild/index.html) and enable MCUboot:
+
+```bash
+west build -b rtl87x2j_evb/rtl8762jth --sysbuild zephyr/samples/hello_world -- -DSB_CONFIG_BOOTLOADER_MCUBOOT=y
+```
+
+With sysbuild, the images of each project are placed in their own directory:
+
+| Project | Images |
+|---------|--------|
+| MCUboot bootloader | `build/mcuboot/zephyr/zephyr.bin`, `build/mcuboot/zephyr/zephyr.hex` |
+| Application (signed for MCUboot) | `build/hello_world/zephyr/zephyr.signed.bin`, `build/hello_world/zephyr/zephyr.signed.hex` |
+
+`west flash` flashes the `mcuboot` project first and the application second.
+
+> **Note**: MCUboot is supported on RTL87x2J only. The application image built with MCUboot is placed in the `image-0` flash partition and does not carry the Realtek image header. `west flash` automatically uses the signed image (`zephyr.signed.bin`).
 
 ## Flashing Tools
 

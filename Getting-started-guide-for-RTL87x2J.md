@@ -23,7 +23,7 @@ Most steps in the [Get Zephyr and install Python dependencies](https://docs.zeph
 
 Instead of fetching the upstream Zephyr source code directly, initialize the workspace with the Realtek manifest. Choose one of the following, depending on whether you want the latest development state or a fixed release.
 
-### Latest development (`rtk-v4.4-branch`)
+### [Recommended] Latest development (`rtk-v4.4-branch`)
 
 ```bash
 west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr rtk-v4.4-branch ws

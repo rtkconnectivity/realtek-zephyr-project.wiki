@@ -26,8 +26,8 @@ Instead of fetching the upstream Zephyr source code directly, initialize the wor
 ### Latest development (`rtk-v4.4-branch`)
 
 ```bash
-west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr rtk-v4.4-branch rtl87x2j_workspace
-cd rtl87x2j_workspace
+west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr rtk-v4.4-branch ws
+cd ws
 west update
 ```
 
@@ -36,14 +36,14 @@ west update
 ### Fixed release (`v4.4.0-rtk-01.01.00`)
 
 ```bash
-west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr v4.4.0-rtk-01.01.00 rtl87x2j_workspace
-cd rtl87x2j_workspace
+west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr v4.4.0-rtk-01.01.00 ws
+cd ws
 west update
 ```
 
 A release tag pins every Realtek repository to a fixed commit, so the workspace is the same every time. Use it for development that needs a stable, reproducible base. See the [v4.4.0-rtk-01.01.00 release note](https://github.com/rtkconnectivity/realtek-zephyr-project/releases/tag/v4.4.0-rtk-01.01.00) for the content of the release.
 
-> You may replace `rtl87x2j_workspace` with any directory name you prefer.
+> You may replace `ws` with any directory name you prefer.
 
 ### Code Base
 

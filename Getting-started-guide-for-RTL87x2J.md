@@ -21,7 +21,9 @@ Follow the [official Zephyr getting started guide](https://docs.zephyrproject.or
 
 Most steps in the [Get Zephyr and install Python dependencies](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#get-zephyr-and-install-python-dependencies) section of the official guide can be followed as-is, except the step **Get the Zephyr source code**.
 
-Instead of fetching the upstream Zephyr source code directly, initialize the workspace with the Realtek manifest:
+Instead of fetching the upstream Zephyr source code directly, initialize the workspace with the Realtek manifest. Choose one of the following, depending on whether you want the latest development state or a fixed release.
+
+### Latest development (`rtk-v4.4-branch`)
 
 ```bash
 west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr rtk-v4.4-branch rtl87x2j_workspace
@@ -29,13 +31,23 @@ cd rtl87x2j_workspace
 west update
 ```
 
-> You may replace `rtl87x2j_workspace` with any directory name you prefer.
+`rtk-v4.4-branch` is the downstream development branch of Zephyr v4.4. Its `west.yml` tracks the development branches of the Realtek repositories (see [Code Base](#code-base)), so `west update` fetches the latest commit of each of them. Use it to get the most recent updates. The result changes over time.
 
-The `west.yml` manifest in the `rtk-v4.4-branch` branch pins `realtek-main-v4.4` as the Zephyr revision, so the workspace is initialized with the Realtek downstream Zephyr v4.4 base and all required modules.
+### Fixed release (`v4.4.0-rtk-01.01.00`)
+
+```bash
+west init -m https://github.com/rtkconnectivity/realtek-zephyr-project.git --mr v4.4.0-rtk-01.01.00 rtl87x2j_workspace
+cd rtl87x2j_workspace
+west update
+```
+
+A release tag pins every Realtek repository to a fixed commit, so the workspace is the same every time. Use it for development that needs a stable, reproducible base. See the [v4.4.0-rtk-01.01.00 release note](https://github.com/rtkconnectivity/realtek-zephyr-project/releases/tag/v4.4.0-rtk-01.01.00) for the content of the release.
+
+> You may replace `rtl87x2j_workspace` with any directory name you prefer.
 
 ### Code Base
 
-The RTL87x2J project is built on the following repositories:
+The RTL87x2J project is built on the following repositories. The branches are the ones tracked by `rtk-v4.4-branch`; a release tag pins them to fixed commits.
 
 | Component | Repository | Branch |
 |-----------|-----------|--------|
@@ -234,4 +246,4 @@ The output should be the same as shown above.
 - Ensure Zephyr SDK v1.0 is properly installed.
 - Verify all dependencies are installed per the Zephyr v4.4 documentation.
 - Run `west update` to ensure all modules are up to date.
-- Make sure you initialized the workspace using the `rtk-v4.4-branch` branch of `realtek-zephyr-project`.
+- Make sure you initialized the workspace using the `rtk-v4.4-branch` branch or a `v4.4.0-rtk-*` release tag of `realtek-zephyr-project`.

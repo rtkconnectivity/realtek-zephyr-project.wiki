@@ -105,7 +105,7 @@ Please install the tool(s) you plan to use before continuing.
 
 Before flashing the Zephyr image, install the mpcli tool developed by Realtek.
 
-1. Download [mpcli v1.0.4.31](https://github.com/rtkconnectivity/realtek-zephyr-project/releases/download/untagged-5bbdac347f238bd3a878/mpcli_v1.0.4.31.7z)
+1. Download [mpcli v1.0.4.31](https://github.com/rtkconnectivity/realtek-zephyr-project/releases/download/v4.4.0-rtk-01.01.00/mpcli_v1.0.4.31.7z)
 2. Extract the archive
 3. Add the mpcli tool directory to your system PATH
 
